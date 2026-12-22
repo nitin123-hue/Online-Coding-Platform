@@ -1,12 +1,34 @@
-CodePlatform
-============
+# Online Coding Platform
 
-Practice algorithms in a browser, run examples, and submit solutions against hidden cases. The six problems cover arrays, trees, graphs, stacks, dynamic programming and sorting. Each submission checks two examples, four fixed edge cases and one generated case. The practice judge compares whitespace-separated output tokens. It does not enforce a particular algorithm.
+[Frontend](./src) · [Backend](./server) · [Tests](./tests) · [Run locally](#windows-quick-start) · [Download the project ZIP](./online%20coding%20platform.zip?raw=true)
+
+I built **CodePlatform** so learners can write a solution, see why it fails and try again without leaving the browser. The platform has six algorithm problems, a Monaco code editor, automated grading and weekly contests.
+
+## How a submission works
+
+Try **Two Sum** with a target of `9` and the numbers `2 7 11 15`. The expected answer is `0 1` because the first two values add up to nine.
+
+1. **Write** a solution in the [browser editor](./src/components/Workspace.tsx). The browser saves drafts locally.
+2. **Run** the two examples. The [problem page](./src/pages/ProblemDetail.tsx) shows the expected output alongside the program’s output.
+3. **Submit** to check seven cases. The [grading service](./server/judge.py) checks the two examples, four fixed edge cases and one [generated case](./server/cases.py). One edge case uses two copies of `3` to check whether the solution handles duplicate values.
+4. **Review** the result in [submission history](./src/pages/Profile.tsx). The [FastAPI backend](./server/main.py) records each submission and counts each distinct problem solved during a contest once.
+
+## What I built
+
+| Feature | How it works |
+| --- | --- |
+| [Problem library](./src/pages/Problems.tsx) | Browse [six problems](./server/problems.py) covering arrays, trees, graphs, stacks, dynamic programming and sorting. |
+| [Code execution](./server/judge.py) | JavaScript runs locally through QuickJS in WebAssembly. Configuring Judge0 enables remote execution for JavaScript, Python, C++ and Java. |
+| [Hints](./src/pages/ProblemDetail.tsx) | The guide finds relevant notes for a question. An optional language model can turn the notes into a short hint. |
+| [Contests](./src/pages/Contests.tsx) and [rankings](./src/pages/Leaderboard.tsx) | Join a weekly round or track progress on the overall leaderboard. |
+| [Discussions](./src/pages/Discussions.tsx) | Post questions and reply to other learners. |
+
+The frontend uses **React and TypeScript**. The **Python and FastAPI** backend stores accounts, submissions and contest results in [SQLite or PostgreSQL](./server/storage.py).
 
 Windows quick start
 -------------------
 
-Install Python 3.12 and Node.js 22.12 or newer with npm. Extract the ZIP and open the folder containing this README and package.json in VS Code. In PowerShell, run the following command.
+Install Python 3.12 and Node.js 22.12 or newer with npm. Clone this repository or extract the project ZIP. Open the folder containing this README and `package.json` in VS Code. In PowerShell, run the following command.
 
 ```powershell
 .\run.cmd
